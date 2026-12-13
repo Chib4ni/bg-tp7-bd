@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<!-- dataJson.html : affichage du JSON (route "/dataJson") -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Console Tableau</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="form-box">
+        <!-- Affichage du JSON (persons, lignes, points) envoyé par app.py -->
+        <p id="json">{{ data_json }}</p>
+
+        <!-- Affichage du même JSON dans la console du navigateur -->
+        <script>
+            console.log({{ data_json | safe }});
+        </script>
+
+        <div class="boutons">
+            <!-- Retour : revenir à la page d'accueil -->
+            <a href="/" class="btn btn-bleu">Retour</a>
+        </div>
+    </div>
+</body>
+</html>

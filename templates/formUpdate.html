@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- formUpdate.html : formulaire de mise à jour (route "/formUpdate") -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier une personne</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="form-box">
+        <!-- Le formulaire envoie les données en POST vers la route /updatePerson -->
+        <form action="/updatePerson" method="POST">
+            <!-- id de la personne à modifier -->
+            <div class="champ">
+                <label for="form_id">id:</label>
+                <input type="number" name="valId" id="form_id" required>
+            </div>
+            <!-- Nouvelles valeurs de la personne -->
+            <div class="champ">
+                <label for="form_nom">Nom:</label>
+                <input type="text" name="valNom" id="form_nom" required>
+            </div>
+            <div class="champ">
+                <label for="form_prenom">Prénom:</label>
+                <input type="text" name="valPrenom" id="form_prenom" required>
+            </div>
+            <div class="champ">
+                <label for="form_points">Points:</label>
+                <input type="number" name="valPoints" id="form_points" required>
+            </div>
+            <div class="boutons">
+                <!-- Modifier : soumet le formulaire -->
+                <input type="submit" value="Modifier" class="btn btn-bleu">
+                <!-- Annuler : retour à la page d'accueil -->
+                <a href="/" class="btn btn-bleu">Annuler</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

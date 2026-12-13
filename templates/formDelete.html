@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!-- formDelete.html : formulaire de suppression (route "/formDelete") -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Supprimer une personne</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="form-box">
+        <!-- Le formulaire envoie l'id en POST vers la route /deletePerson -->
+        <form action="/deletePerson" method="POST">
+            <div class="champ">
+                <label for="form_id">id:</label>
+                <input type="number" name="valId" id="form_id" required>
+            </div>
+            <div class="boutons">
+                <!-- Supprimer : soumet le formulaire -->
+                <input type="submit" value="Supprimer" class="btn btn-bleu">
+                <!-- Annuler : retour à la page d'accueil -->
+                <a href="/" class="btn btn-bleu">Annuler</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

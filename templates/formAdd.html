@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!-- formAdd.html : formulaire d'insertion (route "/formAdd") -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter une personne</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="form-box">
+        <!-- Le formulaire envoie les données en POST vers la route /addPerson -->
+        <form action="/addPerson" method="POST">
+            <!-- name = clé lue côté serveur avec request.form -->
+            <div class="champ">
+                <label for="form_nom">Nom:</label>
+                <input type="text" name="valNom" id="form_nom" required>
+            </div>
+            <div class="champ">
+                <label for="form_prenom">Prénom:</label>
+                <input type="text" name="valPrenom" id="form_prenom" required>
+            </div>
+            <div class="champ">
+                <label for="form_points">Points:</label>
+                <input type="number" name="valPoints" id="form_points" required>
+            </div>
+            <div class="boutons">
+                <!-- Ajouter : soumet le formulaire -->
+                <input type="submit" value="Ajouter" class="btn btn-bleu">
+                <!-- Annuler : retour à la page d'accueil -->
+                <a href="/" class="btn btn-bleu">Annuler</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

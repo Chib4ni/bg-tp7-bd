@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- index.html : page d'accueil (route "/") qui affiche le contenu de la table person -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion Persons</title>
+    <!-- Lien vers la feuille de style du dossier static -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="container">
+        <!-- Tableau des personnes lues depuis la base de données -->
+        <table id="tableau">
+            <tr>
+                <th class="col-num">N°</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th class="col-points">Points</th>
+            </tr>
+            <!-- Boucle Jinja : une ligne HTML par ligne de la table person -->
+            {% for row in data %}
+            <tr>
+                <!-- row[0] = id, row[1] = nom, row[2] = prenom, row[3] = points -->
+                <td class="col-num">{{ row[0] }}</td>
+                <td>{{ row[1] }}</td>
+                <td>{{ row[2] }}</td>
+                <td class="col-points">{{ row[3] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <!-- Résumé : nombre de lignes et total des points -->
+        <div id="resume">
+            <span id="lignes">{{ lignes }} ligne(s)</span>
+            <span id="points">Total point(s)= {{ points }}</span>
+        </div>
+
+        <!-- Boutons de contrôle : chacun mène vers la route correspondante -->
+        <div id="controles">
+            <a href="/dataJson" id="btnConsole" class="btn">Console Tableau</a>
+            <a href="/formDelete" id="btnSupprimer" class="btn">Supprimer</a>
+            <a href="/formUpdate" id="btnModifier" class="btn">Modifier</a>
+            <a href="/formAdd" id="btnAjouter" class="btn">Ajouter</a>
+        </div>
+    </div>
+</body>
+</html>
